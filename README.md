@@ -39,3 +39,45 @@ python3 scan.py owner/repo --json
 
 ## 라이선스
 MIT
+
+---
+
+# 🛡️ GitHub Malicious File Filter (English)
+
+> A free checker that flags danger signals in a GitHub repo **before** you install or clone it — no code is executed, it only reads.
+
+Fake repos impersonating popular tools and stealing `.env` files, wallets, and cookies are increasingly common on GitHub. This tool scans for red flags and shows them as a traffic light (🔴🟡🟢) with plain-language explanations in Korean and English.
+
+## Usage
+
+### Web (no install)
+Open `index.html` or the GitHub Pages site, paste a repo URL, and click Scan. Use the **KO / EN** toggle at the top to switch languages.
+
+### CLI
+```bash
+python3 scan.py https://github.com/owner/repo
+python3 scan.py owner/repo --json
+```
+
+## What it checks
+
+| Signal | Why it is dangerous |
+|---|---|
+| `postinstall` auto-run | Code runs just by installing |
+| `curl \| sh` remote execution | Runs code straight from the internet |
+| base64 + eval obfuscation | Decodes and executes hidden code |
+| .env/wallet/cookie + webhook | Sends secrets to Discord/Telegram |
+| `.vscode/tasks.json` folderOpen | Runs code just by opening the folder |
+| Disguised executable (`doc.pdf.exe`) | An executable pretending to be a document |
+| Brand-new repo, 0 stars | May be an unverified fake repo |
+
+## Reading the result
+- 🔴 Danger signals found — do not install
+- 🟡 Caution signals found — read the evidence and decide
+- 🟢 No danger signals found — **this is not a safety guarantee**
+
+## Disclaimer
+Static pattern matching is imperfect. False positives and false negatives are possible; the final decision and responsibility are yours.
+
+## License
+MIT
